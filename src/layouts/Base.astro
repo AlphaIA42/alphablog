@@ -7,7 +7,7 @@ const s = t[lang];
 const fullTitle = title ? `${title} | Benjamin Laffont` : `Benjamin Laffont, ${s.footer.toLowerCase()}`;
 ---
 <!doctype html>
-<html lang={lang} data-theme="terrazzo">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,10 +15,8 @@ const fullTitle = title ? `${title} | Benjamin Laffont` : `Benjamin Laffont, ${s
   <meta name="description" content={description ?? s.lead} />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <link rel="alternate" type="application/rss+xml" title="AlphaBlog" href="/rss.xml" />
-  <link rel="preconnect" href="https://api.fontshare.com" />
-  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Syne:wght@700&family=Onest:wght@400;500&family=Geist:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Onest:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
   <header class="site-nav">
@@ -44,8 +42,5 @@ const fullTitle = title ? `${title} | Benjamin Laffont` : `Benjamin Laffont, ${s
       </ul>
     </div>
   </footer>
-  <nav class="theme-picker" aria-label="Organisation de la page">
-    {[['/', 'A Index'], ['/organisation/b/', 'B À la une'], ['/organisation/c/', 'C Colonne'], ['/organisation/d/', 'D Par thèmes']].map(([h, l]) => <a href={h} aria-current={Astro.url.pathname === h ? 'page' : undefined}>{l}</a>)}
-  </nav>
 </body>
 </html>

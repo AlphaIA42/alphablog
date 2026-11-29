@@ -1,6 +1,6 @@
 ---
 // Organisation C : « Colonne » — présentation fixe à gauche (bio, thèmes, liens), fil des articles avec résumés à droite
-import { t, articles, pick, categories, allPosts, firstImage, fmtDate, slugify, type Lang } from '../i18n';
+import { t, articles, pick, categories, allPosts, firstImage, fmtDate, catName, catUrl, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props; const s = t[lang];
 const arts = await articles(); const cats = categories(await allPosts());
@@ -12,15 +12,15 @@ const img = (a) => firstImage(a.versions[a.lang].entry);
     <p class="lead">{s.lead}</p>
     <p class="side-about">{s.aboutText}</p>
     <h2 class="side-h">{s.topics}</h2>
-    <ul class="side-topics">{cats.map(([c, n]) => <li><a href={`${s.catBase}${slugify(c)}/`}>{c}</a><span>{n}</span></li>)}</ul>
+    <ul class="side-topics">{cats.map(([c, n]) => <li><a href={catUrl(c, lang)}>{catName(c, lang)}</a><span>{n}</span></li>)}</ul>
     <p class="side-links"><a href="/rss.xml">{s.rss}</a> <a href="https://github.com/alphamax">GitHub</a></p>
   </aside>
   <section class="feed" id="articles" aria-label={s.archive}>
     {arts.map((a, k) => { const v = pick(a, lang); const i = k < 3 ? img(a) : undefined; return (
       <article class="feed-item">
-        <p class="card-meta"><time datetime={a.date.toISOString().slice(0, 10)}>{fmtDate(a.date, lang)}</time>{a.categories[0] && <span>, {a.categories[0]}</span>}</p>
+        <p class="card-meta"><time datetime={a.date.toISOString().slice(0, 10)}>{fmtDate(a.date, lang)}</time>{a.categories[0] && <span>, {catName(a.categories[0], lang)}</span>}</p>
         <h2 class="feed-title"><a href={v.url}>{v.title}</a></h2>
-        {i && <a href={v.url} tabindex="-1" aria-hidden="true"><img src={i} alt="" loading="lazy" /></a>}
+        {i && <a href={v.url} tabindex="-1" aria-hidden="true"><img src={i} alt="" loading={k === 0 ? "eager" : "lazy"} fetchpriority={k === 0 ? "high" : "auto"} /></a>}
         <p class="card-excerpt">{v.description}</p>
       </article>
     ); })}

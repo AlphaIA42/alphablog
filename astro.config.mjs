@@ -4,5 +4,5 @@ export default defineConfig({
   site: 'https://alphablog.org',
   trailingSlash: 'always',
   integrations: [sitemap()],
-  markdown: { shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false } },
+  markdown: { shikiConfig: { theme: 'github-light' } },
 });

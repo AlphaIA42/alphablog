@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro'; import Category from '../../components/Category.astro';
-import { allPosts, articles, categories, slugify } from '../../i18n';
+import { allPosts, articles, categories, slugify, catName, catUrl } from '../../i18n';
 export async function getStaticPaths() {
   const posts = await allPosts(); const arts = await articles();
-  return categories(posts).map(([name]) => ({ params: { cat: slugify(name) }, props: { name, posts: arts.filter(a => a.categories.includes(name)) } }));
+  return categories(posts).map(([name]) => ({ params: { cat: slugify(catName(name, 'fr')) }, props: { name, posts: arts.filter(a => a.categories.includes(name)) } }));
 }
 const { name, posts } = Astro.props;
 ---
-<Base lang="fr" title={name} switchHref={`/en/category/${slugify(name)}/`}><Category lang="fr" name={name} posts={posts} /></Base>
+<Base lang="fr" title={catName(name, 'fr')} switchHref={catUrl(name, 'en')}><Category lang="fr" name={catName(name, 'fr')} posts={posts} /></Base>

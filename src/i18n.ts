@@ -44,3 +44,16 @@ export async function articles(): Promise<Article[]> {
   });
 }
 export const pick = (a: Article, lang: Lang) => a.versions[lang] ?? a.versions[a.lang]!;
+
+// Noms des thèmes (catégories WordPress) par langue ; l'adresse suit le nom traduit
+const catNames: Record<string, { fr: string; en: string }> = {
+  'C# Tutorials': { fr: 'Tutoriels C#', en: 'C# tutorials' },
+  'Technical tutorials': { fr: 'Tutoriels techniques', en: 'Technical tutorials' },
+  'Publications': { fr: 'Publications', en: 'Publications' },
+  'General advises': { fr: 'Conseils', en: 'General advice' },
+  'Windows Phone 7': { fr: 'Windows Phone 7', en: 'Windows Phone 7' },
+  'News': { fr: 'Actualités', en: 'News' },
+  'Humour': { fr: 'Humour', en: 'Humour' },
+};
+export const catName = (c: string, lang: Lang) => catNames[c]?.[lang] ?? c;
+export const catUrl = (c: string, lang: Lang) => `${t[lang].catBase}${slugify(catName(c, lang))}/`;
