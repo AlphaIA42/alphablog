@@ -1,0 +1,57 @@
+---
+import { t, allPosts, categories, firstImage, fmtDate, slugify, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props; const s = t[lang];
+const posts = await allPosts(); const [latest] = posts; const cover = firstImage(latest);
+const cats = categories(posts);
+const years = [...new Set(posts.map(p => p.data.date.getFullYear()))];
+---
+<section class="hero container">
+  <div class="hero-text">
+    <h1>{s.title}</h1>
+    <p class="lead">{s.lead}</p>
+    <p class="hero-actions"><a class="btn" href={`/${latest.id}/`}>{s.readLatest}</a></p>
+  </div>
+  <a class="hero-print stock" href={`/${latest.id}/`}>
+    {cover && <img src={cover} alt="" width="1024" height="567" />}
+    <span class="print-label">
+      <span class="print-kicker">{s.latest}, {fmtDate(latest.data.date, lang)}</span>
+      <span class="print-title">{latest.data.title}</span>
+    </span>
+  </a>
+</section>
+
+<section class="archive container" id="articles" aria-labelledby="archive-title">
+  <div class="section-head">
+    <h2 id="archive-title">{s.archive}</h2>
+    <p class="section-note">{s.count(posts.length)}</p>
+  </div>
+  {years.map(y => (
+    <div class="year-block">
+      <h3 class="year">{y}</h3>
+      <ol class="ruled post-list">
+        {posts.filter(p => p.data.date.getFullYear() === y).map(p => (
+          <li class="post-row">
+            <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date, lang)}</time>
+            <a class="post-link" href={`/${p.id}/`} hreflang={p.data.lang}>{p.data.title}</a>
+            <span class="post-meta">{p.data.lang !== lang ? (p.data.lang === 'en' ? s.inEn : s.inFr) : ''}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</section>
+
+<section class="topics container" aria-labelledby="topics-title">
+  <h2 id="topics-title">{s.topics}</h2>
+  <ul class="topic-list">
+    {cats.map(([c, n]) => (
+      <li><a href={`${s.catBase}${slugify(c)}/`}><span class="topic-name">{c}</span><span class="topic-count">{n}</span></a></li>
+    ))}
+  </ul>
+</section>
+
+<section class="about container" id="a-propos" aria-labelledby="about-title">
+  <h2 id="about-title">{s.aboutTitle}</h2>
+  <p class="about-text dropcap">{s.aboutText}</p>
+</section>

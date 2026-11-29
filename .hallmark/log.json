@@ -1,0 +1,34 @@
+[
+ {
+  "shape": "Index-First",
+  "theme": "atelier",
+  "axes": "light/roman-serif/cool",
+  "hero": "split-print",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "product",
+  "photos": [],
+  "entry": "latest article print",
+  "fingerprint": "alphablog-v1",
+  "sections": [
+   "hero",
+   "archive",
+   "topics",
+   "about",
+   "footer"
+  ],
+  "signature": "latest article as matted print",
+  "waived": [
+   "47b",
+   "58",
+   "77",
+   "34",
+   "44c",
+   "79",
+   "49b"
+  ],
+  "prompt": "blog tech Benjamin Laffont",
+  "date": "2026-11-29",
+  "mode": "build"
+ }
+]

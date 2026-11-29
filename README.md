@@ -1,3 +1,9 @@
 # AlphaBlog
 
-Blog statique (remplace le WordPress alphablog). Contenu dans `site/`, servi par nginx (Dockerfile), déployé sur Coolify.
+Blog tech de Benjamin Laffont (alphablog.org), site statique Astro qui remplace l'ancien WordPress.
+
+- Articles : `src/content/posts/<slug>.md` (frontmatter : title, date, lang fr|en, description, categories, tags). L'adresse reste `/<slug>/` comme sur WordPress.
+- Interface bilingue : FR sur `/`, EN sur `/en/`.
+- Médias repris de WordPress : `public/wp-content/uploads/` (mêmes chemins qu'avant).
+- Migration : `scripts/migrate-wp.mjs` (export wp-json → Markdown) puis `scripts/clean-missing-media.mjs`.
+- `npm run dev` pour écrire, `npm run build` pour générer `dist/`. Déploiement : Dockerfile (build Node puis nginx, `/health`) sur Coolify.

@@ -1,0 +1,47 @@
+---
+import '../styles/site.css';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang; title?: string; description?: string; switchHref?: string }
+const { lang, title, description, switchHref } = Astro.props;
+const s = t[lang];
+const fullTitle = title ? `${title} | Benjamin Laffont` : `Benjamin Laffont, ${s.footer.toLowerCase()}`;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description ?? s.lead} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="alternate" type="application/rss+xml" title="AlphaBlog" href="/rss.xml" />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-row">
+      <a class="wordmark" href={s.home}>Benjamin Laffont</a>
+      <nav aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
+        <ul>
+          <li><a href={`${s.home}#articles`}>{s.articles}</a></li>
+          <li><a href={`${s.home}#a-propos`}>{s.about}</a></li>
+          <li><a href={switchHref ?? s.switchHref} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'}>{s.switchLabel}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p class="footer-mark">AlphaBlog</p>
+      <p class="footer-note">{s.since}</p>
+      <ul class="footer-links">
+        <li><a href="/rss.xml">{s.rss}</a></li>
+        <li><a href="https://github.com/alphamax">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
