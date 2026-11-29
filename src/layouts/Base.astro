@@ -4,7 +4,7 @@ import { t, type Lang } from '../i18n';
 interface Props { lang: Lang; title?: string; description?: string; switchHref?: string }
 const { lang, title, description, switchHref } = Astro.props;
 const s = t[lang];
-const fullTitle = title ? `${title} | Benjamin Laffont` : `Benjamin Laffont, ${s.footer.toLowerCase()}`;
+const fullTitle = title ? `${title} | Blog Tech` : `Blog Tech, ${s.lead}`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -21,7 +21,7 @@ const fullTitle = title ? `${title} | Benjamin Laffont` : `Benjamin Laffont, ${s
 <body>
   <header class="site-nav">
     <div class="container nav-row">
-      <a class="wordmark" href={s.home}>Benjamin Laffont</a>
+      <a class="wordmark" href={s.home}>Blog Tech</a>
       <nav aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
         <ul>
           <li><a href={`${s.home}#articles`}>{s.articles}</a></li>
