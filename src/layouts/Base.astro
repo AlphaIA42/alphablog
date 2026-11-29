@@ -7,8 +7,7 @@ const s = t[lang];
 const fullTitle = title ? `${title} | Benjamin Laffont` : `Benjamin Laffont, ${s.footer.toLowerCase()}`;
 ---
 <!doctype html>
-<html lang={lang}>
-<script is:inline>(()=>{const q=new URLSearchParams(location.search).get("design");const t=q||localStorage.getItem("design");if(t&&t!=="atelier")document.documentElement.dataset.theme=t;if(q)localStorage.setItem("design",q);})();</script>
+<html lang={lang} data-theme="terrazzo">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,12 +44,8 @@ const fullTitle = title ? `${title} | Benjamin Laffont` : `Benjamin Laffont, ${s
       </ul>
     </div>
   </footer>
-  <div class="theme-picker" role="group" aria-label="Variante de design">
-    <button type="button" data-t="atelier">Atelier</button>
-    <button type="button" data-t="blueprint">Blueprint</button>
-    <button type="button" data-t="terrazzo">Terrazzo</button>
-    <button type="button" data-t="kiln">Kiln</button>
-  </div>
-  <script is:inline>(()=>{const bs=[...document.querySelectorAll('.theme-picker button')];const cur=()=>document.documentElement.dataset.theme||'atelier';const sync=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===cur())));bs.forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;if(t==='atelier')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;localStorage.setItem('design',t);sync();}));sync();})();</script>
+  <nav class="theme-picker" aria-label="Organisation de la page">
+    {[['/', 'A Index'], ['/organisation/b/', 'B À la une'], ['/organisation/c/', 'C Colonne'], ['/organisation/d/', 'D Par thèmes']].map(([h, l]) => <a href={h} aria-current={Astro.url.pathname === h ? 'page' : undefined}>{l}</a>)}
+  </nav>
 </body>
 </html>

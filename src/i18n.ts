@@ -25,7 +25,7 @@ export function categories(posts: CollectionEntry<'posts'>[]) {
   posts.forEach(p => p.data.categories.forEach(c => m.set(c, (m.get(c) ?? 0) + 1)));
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 }
-export const firstImage = (p: CollectionEntry<'posts'>) => p.body?.match(/!\[[^\]]*\]\((\/wp-content\/[^)\s]+)/)?.[1];
+export const firstImage = (p: { body?: string }) => p.body?.match(/!\[[^\]]*\]\((\/wp-content\/[^)\s]+)/)?.[1];
 export const fmtDate = (d: Date, lang: Lang) => d.toLocaleDateString(t[lang].locale, { day: 'numeric', month: 'long', year: 'numeric' });
 
 // Versions d'un article : l'original sur /<slug>/, la traduction sur /<langue>/<slug>/

@@ -1,0 +1,29 @@
+---
+// Organisation D : « Par thèmes » — une accroche courte, puis un bloc par thème avec ses articles
+import { t, articles, pick, categories, allPosts, fmtDate, slugify, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props; const s = t[lang];
+const arts = await articles(); const cats = categories(await allPosts());
+const [top] = arts; const v0 = pick(top, lang);
+---
+<section class="container topics-hero">
+  <h1>{s.title}</h1>
+  <div class="topics-hero-side">
+    <p class="lead">{s.lead}</p>
+    <p class="topics-latest">{s.latest} : <a href={v0.url}>{v0.title}</a></p>
+  </div>
+</section>
+<div class="container topic-blocks" id="articles">
+  {cats.map(([c, n]) => { const list = arts.filter(a => a.categories.includes(c)); return (
+    <section class="topic-block card" aria-labelledby={`t-${slugify(c)}`}>
+      <header class="topic-block-head">
+        <h2 id={`t-${slugify(c)}`}><a href={`${s.catBase}${slugify(c)}/`}>{c}</a></h2>
+        <span class="card-meta">{s.count(n)}</span>
+      </header>
+      <ol class="topic-block-list">
+        {list.slice(0, 4).map(a => { const v = pick(a, lang); return <li><a href={v.url}>{v.title}</a><span class="card-meta">{a.date.getFullYear()}</span></li>; })}
+      </ol>
+      {list.length > 4 && <a class="topic-more" href={`${s.catBase}${slugify(c)}/`}>{lang === 'fr' ? `Les ${list.length} articles` : `All ${list.length} articles`}</a>}
+    </section>
+  ); })}
+</div>
