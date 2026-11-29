@@ -1,5 +1,6 @@
 ---
 title: "Sortie Officielle de mon Livre MVVM !"
+cover: "/wp-content/uploads/2016/01/8c2bd433535f9a3c6e13e78187eab2e91.jpg"
 date: "2015-03-11"
 lang: "fr"
 description: "Le livre est officiellement disponible aujourd’hui ! Le communiqué officiel est disponible ici. Quelques mois d’effort pour la rédaction, un maximum d’attention à la relecture et un projet d’exemple a"

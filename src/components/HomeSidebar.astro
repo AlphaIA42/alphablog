@@ -1,10 +1,9 @@
 ---
 // Organisation C : « Colonne » — présentation fixe à gauche (bio, thèmes, liens), fil des articles avec résumés à droite
-import { t, articles, pick, categories, allPosts, firstImage, fmtDate, catName, catUrl, type Lang } from '../i18n';
+import { t, articles, pick, categories, allPosts, fmtDate, catName, catUrl, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props; const s = t[lang];
 const arts = await articles(); const cats = categories(await allPosts());
-const img = (a) => firstImage(a.versions[a.lang].entry);
 ---
 <div class="container side-layout">
   <aside class="side-intro">
@@ -16,7 +15,7 @@ const img = (a) => firstImage(a.versions[a.lang].entry);
     <p class="side-links"><a href="/rss.xml">{s.rss}</a> <a href="https://github.com/alphamax">GitHub</a></p>
   </aside>
   <section class="feed" id="articles" aria-label={s.archive}>
-    {arts.map((a, k) => { const v = pick(a, lang); const i = k < 3 ? img(a) : undefined; return (
+    {arts.map((a, k) => { const v = pick(a, lang); const i = a.cover; return (
       <article class="feed-item">
         <p class="card-meta"><time datetime={a.date.toISOString().slice(0, 10)}>{fmtDate(a.date, lang)}</time>{a.categories[0] && <span>, {catName(a.categories[0], lang)}</span>}</p>
         <h2 class="feed-title"><a href={v.url}>{v.title}</a></h2>

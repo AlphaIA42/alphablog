@@ -1,5 +1,6 @@
 ---
 title: "Architecture orientée événements"
+cover: "/wp-content/uploads/2012/08/ezc6cc5o1.jpg"
 date: "2012-08-11"
 lang: "fr"
 description: "Cet article ne débattra pas des avantages de ce type d'architecture. Nous parlerons performances… Qu'est-ce qu'un événement ? Une source lève un événement pour signaler, à quiconque veut bien l'écouter, que"

@@ -7,7 +7,7 @@ const { article, lang } = Astro.props; const s = t[lang];
 const v = article.versions[lang]!; const other = article.versions[lang === 'fr' ? 'en' : 'fr'];
 const { Content } = await render(v.entry);
 ---
-<Base lang={lang} title={v.title} description={v.description} switchHref={other?.url}>
+<Base lang={lang} title={v.title} description={v.description} switchHref={other?.url} image={article.cover}>
   <article class="post container">
     <header class="post-head">
       <p class="post-date">{s.published} <time datetime={article.date.toISOString().slice(0, 10)}>{fmtDate(article.date, lang)}</time></p>
@@ -17,6 +17,7 @@ const { Content } = await render(v.entry);
         <ul class="post-cats">{article.categories.map(c => <li><a href={catUrl(c, lang)}>{catName(c, lang)}</a></li>)}</ul>
       )}
     </header>
+    {article.cover && <img class="post-cover" src={article.cover} alt="" fetchpriority="high" />}
     <div class="prose"><Content /></div>
     <p class="post-back"><a href={`${s.home}#articles`}>{s.back}</a></p>
   </article>

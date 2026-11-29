@@ -1,5 +1,6 @@
 ---
 title: "Raspberry PI 3 + Windows 10 …"
+cover: "/wp-content/uploads/2017/08/IMG_20170824_214544-scaled.jpg"
 date: "2017-08-25"
 lang: "en"
 description: "Goal is to make a double axe laser tower. I have used a Raspberry Pi model 3 B, a mount & 2 servo and a couple of lasers. I wanted to make a Windows 10 IOT version so i started to download Windows 10 "

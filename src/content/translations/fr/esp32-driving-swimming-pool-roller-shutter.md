@@ -1,5 +1,6 @@
 ---
 title: "Piloter le volet roulant de la piscine avec un ESP32"
+cover: "/wp-content/uploads/2025/07/volet-electrique-o-cover-fins-de-course-avec-telecommande-piscine-center-14951830181.jpg"
 date: "2024-08-03"
 lang: "fr"
 description: "C'est bien connu, les gens de la tech travaillent dur, de jour comme de nuit. Et quelle frustration de voir que l'heure est venue et qu'il faut rester 1’30 devant la fenêtre, le pouce sur le bouton, pour fermer le vol"

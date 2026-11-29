@@ -1,5 +1,6 @@
 ---
 title: "Un système de plugins simple basé sur Ninject et MVVM Light"
+cover: "/wp-content/uploads/2012/05/11.png"
 date: "2012-05-07"
 lang: "fr"
 description: "Mon objectif était de développer un système de plugins simple mais utile pour mes futurs développements. Je voulais conserver/obtenir : Blendability Puissance et flexibilité de Ninject Animations fluides Modularité (développement & co"

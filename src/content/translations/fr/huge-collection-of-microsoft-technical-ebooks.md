@@ -1,5 +1,6 @@
 ---
 title: "Une immense collection d'ebooks techniques Microsoft"
+cover: "/wp-content/uploads/2013/07/Book.png"
 date: "2013-07-05"
 lang: "fr"
 description: "Une telle quantité de connaissances mérite au moins un billet de blog 🙂 De nombreux PDF (également aux formats epub et mobi) sur des sujets techniques comme Office 365, Windows Server 2012, SQL Server, SharePoint, Syst"

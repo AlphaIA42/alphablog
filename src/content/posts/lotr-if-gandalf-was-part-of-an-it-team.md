@@ -1,5 +1,6 @@
 ---
 title: "LOTR – If Gandalf was part of an IT team …"
+cover: "/wp-content/uploads/2013/08/anneau-unique-bague-en-tungstene-le-seigneur-des-anneaux-937820882_ML1.jpg"
 date: "2013-08-19"
 lang: "en"
 description: "Once i have finished looking for Lord Of The Ring extended version for the forth time, i asked myself on the role of Ganfalf in an IT team. What could be his role , his function ? The one who recruit "

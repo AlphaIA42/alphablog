@@ -1,5 +1,6 @@
 ---
 title: "A little workflow engine"
+cover: "/wp-content/uploads/2013/01/workflow-1.png"
 date: "2013-01-12"
 lang: "en"
 description: "In one of my projects, i need to create a little workflow system that fits with UI needs. This workflow engine needs basic features (if, while, foreach, basic actions) and also need to “stop and wait”"

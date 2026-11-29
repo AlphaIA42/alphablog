@@ -1,5 +1,6 @@
 ---
 title: "Blend Behaviors : Expand textbox and add dot dot dot ellipsis"
+cover: "/wp-content/uploads/2012/03/blend1.jpg"
 date: "2012-06-01"
 lang: "en"
 description: "Behaviors is one of the nicest feature in WPF and Silverlight. This article will show how to create and use 2 behaviors : Expand a textbox depending on it’s content Add &lsquo;…’ if the textbox conten"

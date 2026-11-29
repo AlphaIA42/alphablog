@@ -1,5 +1,6 @@
 ---
 title: "Perfect software architecture does not exists !"
+cover: "/wp-content/uploads/2012/08/Spaghetti1.jpg"
 date: "2012-08-04"
 lang: "en"
 description: "Low cohesion, modularity, dependency inversion, responsibility, interface segregation, overengineering, stovepipe syndrome, silver bullet or shotgun surgery… All of these techniques may lead you to th"

@@ -1,5 +1,6 @@
 ---
 title: "New App using ASP.NET with some fancy frameworks …"
+cover: "/wp-content/uploads/2013/03/ComputerIntegration.jpg"
 date: "2013-03-29"
 lang: "en"
 description: "One of my colleague (Tomislav Babic) has created a long but perfectly built article about creating an ASP.Net application. He started from the database with Entity Framework, going on with Breeze.Net "

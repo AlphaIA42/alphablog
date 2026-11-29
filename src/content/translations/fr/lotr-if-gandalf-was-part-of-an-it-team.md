@@ -1,5 +1,6 @@
 ---
 title: "LOTR – Si Gandalf faisait partie d'une équipe informatique…"
+cover: "/wp-content/uploads/2013/08/anneau-unique-bague-en-tungstene-le-seigneur-des-anneaux-937820882_ML1.jpg"
 date: "2013-08-19"
 lang: "fr"
 description: "Après avoir regardé la version longue du Seigneur des Anneaux pour la quatrième fois, je me suis interrogé sur le rôle de Gandalf dans une équipe informatique. Quel pourrait être son rôle, sa fonction ? Celui qui recrute "

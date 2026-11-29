@@ -1,5 +1,6 @@
 ---
 title: "Raspberry PI 3 + Windows 10 …"
+cover: "/wp-content/uploads/2017/08/IMG_20170824_214544-scaled.jpg"
 date: "2017-08-25"
 lang: "fr"
 description: "L'objectif est de réaliser une tourelle laser à deux axes. J'ai utilisé un Raspberry Pi modèle 3 B, un support, 2 servos et quelques lasers. Je voulais en faire une version Windows 10 IOT, j'ai donc commencé par télécharger Windows 10 "

@@ -1,5 +1,6 @@
 ---
 title: "Behaviors Blend : agrandir une textbox et ajouter des points de suspension"
+cover: "/wp-content/uploads/2012/03/blend1.jpg"
 date: "2012-06-01"
 lang: "fr"
 description: "Les behaviors sont l'une des plus belles fonctionnalités de WPF et Silverlight. Cet article montre comment créer et utiliser 2 behaviors : agrandir une textbox en fonction de son contenu, ajouter « … » si le contenu de la textbox"

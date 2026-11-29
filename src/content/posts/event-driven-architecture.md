@@ -1,5 +1,6 @@
 ---
 title: "Event-driven architecture"
+cover: "/wp-content/uploads/2012/08/ezc6cc5o1.jpg"
 date: "2012-08-11"
 lang: "en"
 description: "This post will not debate on the benifits of this kind of architecture. We will discuss performances … What is an event ? A source will raise an event to indicate, to anyone who’d care to listen, that"

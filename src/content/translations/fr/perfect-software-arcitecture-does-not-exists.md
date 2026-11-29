@@ -1,5 +1,6 @@
 ---
 title: "L'architecture logicielle parfaite n'existe pas !"
+cover: "/wp-content/uploads/2012/08/Spaghetti1.jpg"
 date: "2012-08-04"
 lang: "fr"
 description: "Faible cohésion, modularité, inversion de dépendances, responsabilité, ségrégation des interfaces, over-engineering, stovepipe syndrome, silver bullet ou shotgun surgery… Toutes ces techniques peuvent vous mener à"

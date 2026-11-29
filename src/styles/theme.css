@@ -50,3 +50,4 @@ a:active { opacity: 0.75; }
 .card.product { display: grid; gap: var(--space-2xs); padding: var(--space-md) var(--space-lg); }
 .product-name { font-weight: 500; font-size: var(--text-lg); }
 @media (max-width: 40rem) { .about-list { grid-template-columns: minmax(0, 1fr); } }
+.post-cover { display: block; width: 100%; max-width: var(--measure); margin: 0 auto var(--space-2xl); aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--color-ink); }

@@ -1,5 +1,6 @@
 ---
 title: "Official Release of my MVVM Book!"
+cover: "/wp-content/uploads/2016/01/8c2bd433535f9a3c6e13e78187eab2e91.jpg"
 date: "2015-03-11"
 lang: "en"
 description: "The book is officially available today! The official press release is available here. A few months of writing effort, the utmost care during proofreading and a fairly complete sample project"

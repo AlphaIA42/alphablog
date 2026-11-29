@@ -31,7 +31,7 @@ export const fmtDate = (d: Date, lang: Lang) => d.toLocaleDateString(t[lang].loc
 // Versions d'un article : l'original sur /<slug>/, la traduction sur /<langue>/<slug>/
 export type Entry = CollectionEntry<'posts'> | CollectionEntry<'translations'>;
 export type Version = { lang: Lang; title: string; description: string; url: string; entry: Entry; original: boolean };
-export type Article = { slug: string; date: Date; categories: string[]; lang: Lang; versions: Partial<Record<Lang, Version>> };
+export type Article = { slug: string; date: Date; cover?: string; categories: string[]; lang: Lang; versions: Partial<Record<Lang, Version>> };
 export async function articles(): Promise<Article[]> {
   const tr = await getCollection('translations');
   return (await allPosts()).map(p => {
@@ -40,7 +40,7 @@ export async function articles(): Promise<Article[]> {
       const e = tr.find(x => x.id === `${tl}/${p.id}`);
       if (e && tl !== p.data.lang) versions[tl] = { lang: tl, title: e.data.title, description: e.data.description, url: `/${tl}/${p.id}/`, entry: e, original: false };
     }
-    return { slug: p.id, date: p.data.date, categories: p.data.categories, lang: p.data.lang, versions };
+    return { slug: p.id, date: p.data.date, cover: p.data.cover, categories: p.data.categories, lang: p.data.lang, versions };
   });
 }
 export const pick = (a: Article, lang: Lang) => a.versions[lang] ?? a.versions[a.lang]!;

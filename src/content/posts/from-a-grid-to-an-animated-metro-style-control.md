@@ -1,5 +1,6 @@
 ---
 title: "Animated Metro style control in WPF"
+cover: "/wp-content/uploads/2013/02/Slider.png"
 date: "2013-01-24"
 lang: "en"
 description: "Here is a little set of control that allow you to create (quickly) a Metro like menu."

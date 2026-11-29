@@ -1,5 +1,6 @@
 ---
 title: "ESP32 driving swimming pool roller shutter"
+cover: "/wp-content/uploads/2025/07/volet-electrique-o-cover-fins-de-course-avec-telecommande-piscine-center-14951830181.jpg"
 date: "2024-08-03"
 lang: "en"
 description: "It is know that tech people are working hard during day and night. And what a frustration to see that time has come and you must stay 1’30 in front of the window, thumb on the button, to close the rol"

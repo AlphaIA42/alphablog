@@ -1,5 +1,6 @@
 ---
 title: "Huge collection of Microsoft technical EBooks"
+cover: "/wp-content/uploads/2013/07/Book.png"
 date: "2013-07-05"
 lang: "en"
 description: "This amount of knowledge needs at least one blog ticket 🙂 Many PDF (also epub and mobi format) around technical subjects like Office 365, Windows Server 2012, SQL Server, Sharepoint, SQl Server, Syst"

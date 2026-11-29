@@ -1,5 +1,6 @@
 ---
 title: "Une nouvelle application ASP.NET avec quelques frameworks séduisants…"
+cover: "/wp-content/uploads/2013/03/ComputerIntegration.jpg"
 date: "2013-03-29"
 lang: "fr"
 description: "Un de mes collègues (Tomislav Babic) a rédigé un article long mais parfaitement construit sur la création d'une application ASP.Net. Il part de la base de données avec Entity Framework, poursuit avec Breeze.Net"

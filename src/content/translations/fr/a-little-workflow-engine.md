@@ -1,5 +1,6 @@
 ---
 title: "Un petit moteur de workflow"
+cover: "/wp-content/uploads/2013/01/workflow-1.png"
 date: "2013-01-12"
 lang: "fr"
 description: "Dans l'un de mes projets, j'avais besoin de créer un petit système de workflow adapté aux besoins de l'interface. Ce moteur de workflow nécessite des fonctionnalités de base (if, while, foreach, actions simples) et doit aussi pouvoir « s'arrêter et attendre »"
