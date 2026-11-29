@@ -4,7 +4,7 @@ import { t, type Lang } from '../i18n';
 interface Props { lang: Lang; title?: string; description?: string; switchHref?: string }
 const { lang, title, description, switchHref } = Astro.props;
 const s = t[lang];
-const fullTitle = title ? `${title} | Blog Tech` : `Blog Tech, ${s.lead}`;
+const fullTitle = title ? `${title} | Blog Tech` : `Blog Tech | ${s.lead.replace(/\.$/, "")}`;
 ---
 <!doctype html>
 <html lang={lang}>
