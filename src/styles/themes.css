@@ -1,0 +1,70 @@
+/* Variantes de design (aperçu) : chaque thème remplace les jetons d'Atelier */
+[data-theme="blueprint"] {
+  color-scheme: dark;
+  --color-paper: oklch(35% 0.105 256); --color-paper-2: oklch(31% 0.10 257); --color-paper-3: oklch(26.5% 0.095 258);
+  --color-ink: oklch(97% 0.012 240); --color-ink-2: oklch(90% 0.025 242); --color-muted: oklch(80% 0.045 244);
+  --color-rule: oklch(93% 0.02 240 / 0.32); --color-grid: oklch(97% 0.01 240 / 0.07);
+  --color-accent: oklch(97% 0.012 240); --color-accent-ink: oklch(33% 0.105 256); --color-focus: oklch(97% 0.012 240);
+  --color-card: oklch(31% 0.10 257); --color-card-edge: oklch(93% 0.02 240 / 0.85); --card-lit: oklch(31% 0.10 257); --card-shade: oklch(31% 0.10 257); --lit: transparent;
+  --color-code-bg: oklch(26.5% 0.095 258);
+  --font-display: "Chakra Petch", ui-sans-serif, sans-serif; --font-body: "IBM Plex Sans", ui-sans-serif, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-pill: 0; --shadow-card: none; --tracking-display: -0.012em; --display-weight: 600; --serif-small: 600;
+}
+[data-theme="blueprint"] body { background-image: linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px); background-size: 24px 24px; }
+[data-theme="blueprint"] body::before { display: none; }
+[data-theme="blueprint"] h1, [data-theme="blueprint"] h2 { text-transform: uppercase; line-height: 1.02; }
+[data-theme="blueprint"] .post-link, [data-theme="blueprint"] .topic-name, [data-theme="blueprint"] .print-title, [data-theme="blueprint"] .wordmark { font-weight: 500; }
+[data-theme="blueprint"] .stock { border: 1px solid var(--color-card-edge); outline: 1px solid var(--color-rule); outline-offset: -6px; }
+[data-theme="blueprint"] .hero-print img { filter: grayscale(1) contrast(1.05); mix-blend-mode: screen; opacity: 0.9; }
+[data-theme="blueprint"] .prose img { filter: none; }
+[data-theme="blueprint"] .ruled, [data-theme="blueprint"] .post-head, [data-theme="blueprint"] .site-footer { border-top-color: var(--color-ink); }
+
+[data-theme="terrazzo"] {
+  --color-paper: oklch(96% 0.009 82); --color-paper-2: oklch(92% 0.012 82); --color-paper-3: oklch(87.5% 0.014 80);
+  --color-ink: oklch(16% 0.006 60); --color-ink-2: oklch(27% 0.006 60); --color-muted: oklch(46% 0.01 60);
+  --color-rule: oklch(81% 0.012 80);
+  --color-accent: oklch(53% 0.15 38); --color-accent-ink: oklch(99.5% 0.003 82); --color-focus: oklch(50% 0.16 38);
+  --color-card: oklch(99.5% 0.003 82); --color-card-edge: oklch(16% 0.006 60); --card-lit: oklch(99.5% 0.003 82); --card-shade: oklch(99.5% 0.003 82); --lit: transparent;
+  --color-code-bg: oklch(99.5% 0.003 82);
+  --font-display: "Syne", ui-sans-serif, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-pill: 0; --shadow-card: 14px 14px 0 oklch(87.5% 0.014 80); --tracking-display: -0.025em; --display-weight: 700; --serif-small: 700;
+}
+[data-theme="terrazzo"] body::before { display: none; }
+[data-theme="terrazzo"] .stock { border: 2px solid var(--color-ink); }
+[data-theme="terrazzo"] .hero-print:hover { transform: none; box-shadow: 14px 14px 0 var(--color-ink); }
+[data-theme="terrazzo"] .post-link, [data-theme="terrazzo"] .topic-name, [data-theme="terrazzo"] .print-title, [data-theme="terrazzo"] .wordmark, [data-theme="terrazzo"] .prose h3 { font-family: var(--font-body); font-weight: 500; letter-spacing: 0; }
+[data-theme="terrazzo"] .ruled, [data-theme="terrazzo"] .post-head, [data-theme="terrazzo"] .site-footer { border-top-width: 2px; }
+[data-theme="terrazzo"] .prose pre { border: 2px solid var(--color-ink); }
+[data-theme="terrazzo"] .btn { border-width: 2px; }
+[data-theme="terrazzo"] .year { color: var(--color-accent); }
+
+[data-theme="kiln"] {
+  color-scheme: dark;
+  --color-paper: oklch(13% 0.012 40); --color-paper-2: oklch(17.5% 0.016 40); --color-paper-3: oklch(22% 0.018 40);
+  --color-ink: oklch(94% 0.02 80); --color-ink-2: oklch(84% 0.025 70); --color-muted: oklch(72% 0.03 60);
+  --color-rule: oklch(96% 0.01 80 / 0.12);
+  --color-accent: oklch(70% 0.2 45); --color-accent-ink: oklch(14% 0.02 40); --color-focus: oklch(76% 0.19 56);
+  --color-card: oklch(17.5% 0.016 40); --color-card-edge: oklch(96% 0.01 80 / 0.12); --card-lit: oklch(17.5% 0.016 40); --card-shade: oklch(17.5% 0.016 40); --lit: transparent;
+  --color-code-bg: oklch(17.5% 0.016 40);
+  --font-display: "Boska", "Iowan Old Style", Georgia, serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif; --font-mono: "Geist Mono", ui-monospace, monospace;
+  --radius-pill: 999px; --shadow-card: 0 50px 90px -30px oklch(8% 0.01 40 / 0.5); --tracking-display: -0.02em; --display-weight: 500; --serif-small: 500;
+}
+[data-theme="kiln"] body::before { mix-blend-mode: screen; opacity: 0.04; }
+[data-theme="kiln"] .stock { border-radius: 28px; border: 1px solid var(--color-rule); }
+[data-theme="kiln"] .hero-print img, [data-theme="kiln"] .prose img { border-radius: 16px; }
+[data-theme="kiln"] .prose pre { border-radius: 16px; }
+[data-theme="kiln"] .ruled, [data-theme="kiln"] .post-head, [data-theme="kiln"] .site-footer { border-top-color: var(--color-rule); }
+[data-theme="kiln"] .btn { border-color: var(--color-accent); color: var(--color-accent); }
+[data-theme="kiln"] .btn:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+[data-theme="kiln"] .year { color: var(--color-accent); }
+
+/* code : couleurs sombres de Shiki sur les thèmes sombres */
+.astro-code, .astro-code span { color: var(--shiki-light); }
+:is([data-theme="blueprint"], [data-theme="kiln"]) .astro-code, :is([data-theme="blueprint"], [data-theme="kiln"]) .astro-code span { color: var(--shiki-dark) !important; }
+
+/* sélecteur de variante */
+.theme-picker { position: fixed; right: var(--space-md); bottom: var(--space-md); z-index: var(--z-toast); display: flex; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-ink); border-radius: 4px; box-shadow: 0 8px 24px oklch(0% 0 0 / 0.25); }
+.theme-picker button { font: 500 var(--text-sm)/1 var(--font-body); color: var(--color-paper); background: transparent; border: 0; border-radius: 3px; padding: var(--space-xs) var(--space-sm); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.theme-picker button:hover { background: color-mix(in oklab, var(--color-paper) 15%, transparent); }
+.theme-picker button[aria-pressed="true"] { background: var(--color-paper); color: var(--color-ink); }
+.theme-picker button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
