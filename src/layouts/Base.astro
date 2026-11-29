@@ -25,7 +25,7 @@ const fullTitle = title ? `${title} | Blog Tech` : `Blog Tech | ${s.lead.replace
       <nav aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
         <ul>
           <li><a href={`${s.home}#articles`}>{s.articles}</a></li>
-          <li><a href={`${s.home}#a-propos`}>{s.about}</a></li>
+          <li><a href={lang === "fr" ? "/a-propos/" : "/en/about/"}>{s.about}</a></li>
           <li><a href={switchHref ?? s.switchHref} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'}>{s.switchLabel}</a></li>
         </ul>
       </nav>

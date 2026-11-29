@@ -10,7 +10,7 @@ const img = (a) => firstImage(a.versions[a.lang].entry);
   <aside class="side-intro">
     <h1>{s.title}</h1>
     <p class="lead">{s.lead}</p>
-    <p class="side-about">{s.aboutText}</p>
+    <p class="side-about">{s.aboutText} <a href={lang === "fr" ? "/a-propos/" : "/en/about/"}>{lang === "fr" ? "Qui suis-je" : "About me"}</a></p>
     <h2 class="side-h">{s.topics}</h2>
     <ul class="side-topics">{cats.map(([c, n]) => <li><a href={catUrl(c, lang)}>{catName(c, lang)}</a><span>{n}</span></li>)}</ul>
     <p class="side-links"><a href="/rss.xml">{s.rss}</a> <a href="https://github.com/alphamax">GitHub</a></p>

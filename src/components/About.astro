@@ -1,0 +1,77 @@
+---
+// Page À propos / About : pitch repris de cv.appforce.fr
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const c = fr ? {
+  title: 'À propos', role: 'Tech lead et architecte .NET.',
+  pitch: 'Je conçois, je code, je déploie, du backend à l’hébergement.',
+  intro: 'Dix-huit ans d’expérience en architecture SaaS, lead technique et formation, de la conception à la mise en production. CTO d’une startup SaaS, formateur certifié Microsoft (MCT) et auteur du livre « MVVM : maîtrisez vos développements .NET ».',
+  avail: 'Disponible pour des missions, à Toulouse et en remote.',
+  expertiseH: 'Expertise', expertise: ['Architecture SaaS et cloud', 'Lead technique', 'DevOps et CI/CD', 'Audit et optimisation'],
+  stackH: 'Stack', refsH: 'Références',
+  productsH: 'Produits SaaS', productsNote: 'Conçus, développés et hébergés de bout en bout.',
+  products: [
+    ['ia.appforce.fr', 'https://ia.appforce.fr', 'Agents IA en entreprise : des agents qui travaillent dans vos outils et demandent avant d’agir, et la formation des équipes à les piloter.'],
+    ['ik.appforce.fr', 'https://ik.appforce.fr', 'Indemnités kilométriques : calcul automatisé du barème fiscal français, voiture, moto et cyclomoteur.'],
+    ['inscription.appforce.fr', 'https://inscription.appforce.fr/', 'Inscriptions associatives : gestion des adhésions et des inscriptions, de bout en bout.'],
+  ],
+  linksH: 'Me contacter', cv: 'CV complet',
+} : {
+  title: 'About', role: 'Tech lead and .NET architect.',
+  pitch: 'I design, build and ship, from the backend to the hosting.',
+  intro: 'Eighteen years of experience in SaaS architecture, technical leadership and training, from design to production. CTO of a SaaS startup, Microsoft Certified Trainer (MCT) and author of the book “MVVM : maîtrisez vos développements .NET”.',
+  avail: 'Available for assignments, in Toulouse and remote.',
+  expertiseH: 'Expertise', expertise: ['SaaS and cloud architecture', 'Technical leadership', 'DevOps and CI/CD', 'Audit and optimisation'],
+  stackH: 'Stack', refsH: 'References',
+  productsH: 'SaaS products', productsNote: 'Designed, built and hosted end to end.',
+  products: [
+    ['ia.appforce.fr', 'https://ia.appforce.fr', 'AI agents for companies: agents that work inside your tools and ask before acting, plus team training to run them.'],
+    ['ik.appforce.fr', 'https://ik.appforce.fr', 'Mileage allowances: automated calculation of the French tax scale for cars, motorbikes and mopeds.'],
+    ['inscription.appforce.fr', 'https://inscription.appforce.fr/', 'Club registrations: memberships and sign-ups for associations, end to end.'],
+  ],
+  linksH: 'Get in touch', cv: 'Full résumé',
+};
+const stack = ['C#', 'ASP.NET Core', 'Blazor', 'WPF', 'EF Core', 'SQL Server', 'Azure DevOps', 'GitHub'];
+const refs = 'Septeo, Weda, Total, Swiss Life, Commission européenne';
+---
+<Base lang={lang} title={c.title} description={`${c.role} ${c.pitch}`} switchHref={fr ? '/en/about/' : '/a-propos/'}>
+  <div class="container side-layout about-page">
+    <header class="side-intro">
+      <p class="card-meta">{c.title}</p>
+      <h1>Benjamin Laffont</h1>
+      <p class="lead">{c.role} {c.pitch}</p>
+      <p class="about-avail">{c.avail}</p>
+      <ul class="about-links">
+        <li><a href="https://cv.appforce.fr">{c.cv}</a></li>
+        <li><a href="https://www.linkedin.com/in/benjaminlaffont/">LinkedIn</a></li>
+        <li><a href="https://github.com/alphamax/">GitHub</a></li>
+        <li><a href="https://www.toptal.com/developers/resume/benjamin-laffont">Toptal</a></li>
+      </ul>
+    </header>
+    <div class="about-body">
+      <p class="about-intro">{c.intro}</p>
+      <section class="about-block" aria-labelledby="ab-exp">
+        <h2 id="ab-exp">{c.expertiseH}</h2>
+        <ul class="about-list">{c.expertise.map(e => <li>{e}</li>)}</ul>
+      </section>
+      <section class="about-block" aria-labelledby="ab-stack">
+        <h2 id="ab-stack">{c.stackH}</h2>
+        <ul class="stack-list">{stack.map(e => <li>{e}</li>)}</ul>
+      </section>
+      <section class="about-block" aria-labelledby="ab-refs">
+        <h2 id="ab-refs">{c.refsH}</h2>
+        <p>{refs}</p>
+      </section>
+      <section class="about-block" aria-labelledby="ab-prod">
+        <h2 id="ab-prod">{c.productsH}</h2>
+        <p class="card-meta">{c.productsNote}</p>
+        <ul class="product-list">
+          {c.products.map(([n, u, d]) => <li><a class="card product" href={u}><span class="product-name">{n}</span><span class="card-excerpt">{d}</span></a></li>)}
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>

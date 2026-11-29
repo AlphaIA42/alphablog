@@ -34,3 +34,19 @@ a.card:hover { box-shadow: 14px 14px 0 var(--color-ink); }
   .side-intro { position: static; }
 }
 a:active { opacity: 0.75; }
+
+/* À propos */
+.about-avail { font-size: var(--text-sm); color: var(--color-ink-2); }
+.about-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); font-size: var(--text-sm); font-weight: 500; }
+.about-body { display: grid; gap: var(--space-2xl); border-top: 2px solid var(--color-ink); padding-top: var(--space-xl); }
+.about-intro { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink); max-width: 46ch; }
+.about-block { display: grid; gap: var(--space-md); }
+.about-block h2 { font-size: var(--text-xl); }
+.about-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-xl); }
+.about-list li { padding-block: var(--space-xs); border-bottom: 1px solid var(--color-rule); }
+.stack-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.stack-list li { font-family: var(--font-mono); font-size: var(--text-sm); padding: var(--space-2xs) var(--space-sm); border: 1px solid var(--color-ink); }
+.product-list { list-style: none; margin: var(--space-xs) 0 0; padding: 0; display: grid; gap: var(--space-xl); }
+.card.product { display: grid; gap: var(--space-2xs); padding: var(--space-md) var(--space-lg); }
+.product-name { font-weight: 500; font-size: var(--text-lg); }
+@media (max-width: 40rem) { .about-list { grid-template-columns: minmax(0, 1fr); } }
