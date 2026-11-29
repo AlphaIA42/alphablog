@@ -12,5 +12,3 @@ This application use web services based on Object Client for SharePoint. We will
 I only use [MVVM Light](http://mvvmlight.codeplex.com/ "MVVM Light") (as usual :p) as external framework. I have already done the link between the « enum application state » and the « data state mechanism » ([see previous coding dojo for more details](/2011/08/07/coding-dojo-silverlight/ "Coding dojo Silverlight")). I have set up MVVM Light with NuGet 🙂 ([see details on NuGet](/2011/09/09/nuget-the-directors-baton/ "NuGet, the director’s baton for Visual Studio"))  
 The first video show **how you can set up the project and create quick content** (approx 1h). The second video show the **capability of the application, on normal usage**.  
    
-\[jwplayer config= »GrundgeAdapt » file= »http://www.alphablog.org/TiercePartie/Video/TimeOffCodingDojo.mp4″\]  
-\[jwplayer config= »GrundgeAdapt » file= »http://www.alphablog.org/TiercePartie/Video/TimeOffWP7.mp4″\]

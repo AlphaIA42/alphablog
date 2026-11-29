@@ -76,6 +76,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--color-focus); out
 .post { padding-block: var(--space-3xl) var(--section-gap); }
 .post-head { max-width: var(--measure); margin-inline: auto; display: grid; gap: var(--space-lg); margin-bottom: var(--space-2xl); padding-bottom: var(--space-xl); border-bottom: var(--rule-head) solid var(--color-ink); }
 .post-head h1 { font-size: var(--text-display-s); max-width: 22ch; line-height: 1.08; }
+.post-note { font-size: var(--text-sm); color: var(--color-muted); }
 .post-date { font-size: var(--text-sm); color: var(--color-muted); }
 .post-cats { display: flex; flex-wrap: wrap; gap: var(--space-md); list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
 .prose { max-width: var(--measure); margin-inline: auto; font-size: 1.0625rem; line-height: 1.7; }

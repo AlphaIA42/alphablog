@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { t, fmtDate, slugify, type Article, type Lang } from '../i18n';
+interface Props { article: Article; lang: Lang }
+const { article, lang } = Astro.props; const s = t[lang];
+const v = article.versions[lang]!; const other = article.versions[lang === 'fr' ? 'en' : 'fr'];
+const { Content } = await render(v.entry);
+---
+<Base lang={lang} title={v.title} description={v.description} switchHref={other?.url}>
+  <article class="post container">
+    <header class="post-head">
+      <p class="post-date">{s.published} <time datetime={article.date.toISOString().slice(0, 10)}>{fmtDate(article.date, lang)}</time></p>
+      <h1>{v.title}</h1>
+      {!v.original && other && <p class="post-note">{s.translated} <a href={other.url} hreflang={other.lang}>{s.readOriginal}</a></p>}
+      {article.categories.length > 0 && (
+        <ul class="post-cats">{article.categories.map(c => <li><a href={`${s.catBase}${slugify(c)}/`}>{c}</a></li>)}</ul>
+      )}
+    </header>
+    <div class="prose"><Content /></div>
+    <p class="post-back"><a href={`${s.home}#articles`}>{s.back}</a></p>
+  </article>
+</Base>

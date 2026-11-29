@@ -1,7 +1,6 @@
 ---
-import { t, fmtDate, type Lang } from '../i18n';
-import type { CollectionEntry } from 'astro:content';
-interface Props { lang: Lang; name: string; posts: CollectionEntry<'posts'>[] }
+import { t, fmtDate, pick, type Lang, type Article } from '../i18n';
+interface Props { lang: Lang; name: string; posts: Article[] }
 const { lang, name, posts } = Astro.props; const s = t[lang];
 ---
 <section class="archive container category">
@@ -10,13 +9,13 @@ const { lang, name, posts } = Astro.props; const s = t[lang];
     <p class="section-note">{s.catTitle}, {s.count(posts.length)}</p>
   </div>
   <ol class="ruled post-list">
-    {posts.map(p => (
+    {posts.map(a => { const v = pick(a, lang); return (
       <li class="post-row">
-        <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date, lang)}</time>
-        <a class="post-link" href={`/${p.id}/`} hreflang={p.data.lang}>{p.data.title}</a>
-        <span class="post-meta">{p.data.lang !== lang ? (p.data.lang === 'en' ? s.inEn : s.inFr) : ''}</span>
+        <time datetime={a.date.toISOString().slice(0, 10)}>{fmtDate(a.date, lang)}</time>
+        <a class="post-link" href={v.url} hreflang={v.lang}>{v.title}</a>
+        <span class="post-meta">{v.lang !== lang ? (v.lang === 'en' ? s.inEn : s.inFr) : ''}</span>
       </li>
-    ))}
+    ); })}
   </ol>
   <p class="post-back"><a href={`${s.home}#articles`}>{s.back}</a></p>
 </section>

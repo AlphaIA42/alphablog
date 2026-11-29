@@ -13,7 +13,6 @@ Behaviors is one of the nicest feature in WPF and Silverlight. This article will
 -   Add ‘…’ if the textbox content exceed it’s container size.
 
 Here is a sample video :  
-\[jwplayer config= »GrundgeAdaptSmall » file= »http://www.alphablog.org/TiercePartie/Video/BehaviorSample.mp4″\]  
 There is two behaviors and one helper class in my solution :  
 ![](/wp-content/uploads/2012/06/Behavior1.png "Behavior1")  
 And the graphic stack :  

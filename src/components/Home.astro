@@ -1,8 +1,8 @@
 ---
-import { t, allPosts, categories, firstImage, fmtDate, slugify, type Lang } from '../i18n';
+import { t, allPosts, articles, pick, categories, firstImage, fmtDate, slugify, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props; const s = t[lang];
-const posts = await allPosts(); const [latest] = posts; const cover = firstImage(latest);
+const posts = await allPosts(); const arts = await articles(); const latest = pick(arts[0], lang); const cover = firstImage(posts[0]);
 const cats = categories(posts);
 const years = [...new Set(posts.map(p => p.data.date.getFullYear()))];
 ---
@@ -10,13 +10,13 @@ const years = [...new Set(posts.map(p => p.data.date.getFullYear()))];
   <div class="hero-text">
     <h1>{s.title}</h1>
     <p class="lead">{s.lead}</p>
-    <p class="hero-actions"><a class="btn" href={`/${latest.id}/`}>{s.readLatest}</a></p>
+    <p class="hero-actions"><a class="btn" href={latest.url}>{s.readLatest}</a></p>
   </div>
-  <a class="hero-print stock" href={`/${latest.id}/`}>
+  <a class="hero-print stock" href={latest.url}>
     {cover && <img src={cover} alt="" width="1024" height="567" />}
     <span class="print-label">
-      <span class="print-kicker">{s.latest}, {fmtDate(latest.data.date, lang)}</span>
-      <span class="print-title">{latest.data.title}</span>
+      <span class="print-kicker">{s.latest}, {fmtDate(arts[0].date, lang)}</span>
+      <span class="print-title">{latest.title}</span>
     </span>
   </a>
 </section>
@@ -30,13 +30,13 @@ const years = [...new Set(posts.map(p => p.data.date.getFullYear()))];
     <div class="year-block">
       <h3 class="year">{y}</h3>
       <ol class="ruled post-list">
-        {posts.filter(p => p.data.date.getFullYear() === y).map(p => (
+        {arts.filter(a => a.date.getFullYear() === y).map(a => { const v = pick(a, lang); return (
           <li class="post-row">
-            <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date, lang)}</time>
-            <a class="post-link" href={`/${p.id}/`} hreflang={p.data.lang}>{p.data.title}</a>
-            <span class="post-meta">{p.data.lang !== lang ? (p.data.lang === 'en' ? s.inEn : s.inFr) : ''}</span>
+            <time datetime={a.date.toISOString().slice(0, 10)}>{fmtDate(a.date, lang)}</time>
+            <a class="post-link" href={v.url} hreflang={v.lang}>{v.title}</a>
+            <span class="post-meta">{v.lang !== lang ? (v.lang === 'en' ? s.inEn : s.inFr) : ''}</span>
           </li>
-        ))}
+        ); })}
       </ol>
     </div>
   ))}

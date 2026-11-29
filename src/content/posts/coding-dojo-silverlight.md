@@ -24,8 +24,6 @@ You can also find the manual and some fixing/enhancement list.
 
 **Here is the dojo :**
 
-\[jwplayer config= »GrundgeAdapt » file= »http://www.alphablog.org/TiercePartie/Video/CodingDojo.mp4″\]
-
 **The direct link (can be opened with VLC)** : [http://www.alphablog.org/TiercePartie/BankExpenseChart/CodingDojo.wmv](http://www.alphablog.org/TiercePartie/BankExpenseChart/CodingDojo.wmv "Coding dojo movie")
 
 Here is some screeshots :

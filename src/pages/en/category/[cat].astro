@@ -1,9 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro'; import Category from '../../../components/Category.astro';
-import { allPosts, categories, slugify } from '../../../i18n';
+import { allPosts, articles, categories, slugify } from '../../../i18n';
 export async function getStaticPaths() {
-  const posts = await allPosts();
-  return categories(posts).map(([name]) => ({ params: { cat: slugify(name) }, props: { name, posts: posts.filter(p => p.data.categories.includes(name)) } }));
+  const posts = await allPosts(); const arts = await articles();
+  return categories(posts).map(([name]) => ({ params: { cat: slugify(name) }, props: { name, posts: arts.filter(a => a.categories.includes(name)) } }));
 }
 const { name, posts } = Astro.props;
 ---

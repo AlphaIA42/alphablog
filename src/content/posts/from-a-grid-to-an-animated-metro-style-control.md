@@ -2,14 +2,13 @@
 title: "Animated Metro style control in WPF"
 date: "2013-01-24"
 lang: "en"
-description: "Here is a little set of control that allow you to create (quickly) a Metro like menu. Example : [jwplayer config= »GrundgeAdapt » file= »http://www.alphablog.org/TiercePartie/Video/GridControl.mp4&Pri"
+description: "Here is a little set of control that allow you to create (quickly) a Metro like menu."
 categories: ["C# Tutorials"]
 tags: ["Csharp","LinkedIn","Tutoriaux","Windows 8","WPF"]
 ---
 
 Here is a little set of control that allow you to create (quickly) a Metro like menu.  
 Example :  
-\[jwplayer config= »GrundgeAdapt » file= »http://www.alphablog.org/TiercePartie/Video/GridControl.mp4″\]
 
 > Bring me now to [download](http://www.alphablog.org/2013/01/24/from-a-grid-to-an-animated-metro-style-control//#download) !
 
